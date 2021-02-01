@@ -26,14 +26,14 @@ Using the Diversity and Inclusion app in Microsoft Teams, employees can easily d
 
 Here are some of the workflows in action:
 
-	1. Discover tab : Employees will be able to discover existing resource groups by using the app in the personal scope
+1. Discover tab : Employees will be able to discover existing resource groups by using the app in the personal scope
 
-	2.  Employees will be able to join any group that they wish and able to navigate to the corresponding Teams team for collaboration
+2.  Employees will be able to join any group that they wish and able to navigate to the corresponding Teams team for collaboration
 
-	3. Employees will be able to ask a question to the bot and get it answered
+3. Employees will be able to ask a question to the bot and get it answered
 
-	4. Get connected with team members through auto pairing notifications sent by the app
+4. Get connected with team members through auto pairing notifications sent by the app
 
-	5. The leadership team will be able to broadcast information related to new initiatives, events etc. 
+5. The leadership team will be able to broadcast information related to new initiatives, events etc. 
 
-	[Hi-fidelity mockup for each workflow]
+[Hi-fidelity mockup for each workflow]
