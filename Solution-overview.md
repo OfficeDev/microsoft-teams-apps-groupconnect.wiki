@@ -1,6 +1,5 @@
-## Solution Overview
 
-Refer the following image for high level architecture.
+Here is the high level architecture.
 
 [[/Images/diversity_and_inclusion_architecture_overview.png|Architecture Overview]]
 
@@ -39,9 +38,8 @@ The app service exposes a bot messaging endpoint, which receives activities from
 
 **qnaBot** When the user asks the question  to the bot the bot responds with a adaptive card. This bot includes multi-turn feature. With the multi-turn feature, users will be presented with follow-up options along with an answer to their question. This enables the qna bot to answer the user's question with more relevance. Multi-turn follow-up options are programmed directly into the QnA Maker when the tenant admin uploads the Q&A pairs into the knowledge base.
 
----
 
-## Azure Function
+## Azure Functions
 
 Diversity and Inclusion app uses six Azure Functions:
 
@@ -87,14 +85,13 @@ This is a [durable function](https://docs.microsoft.com/en-us/azure/azure-functi
 
 This is a time trigger function and runs as per the scheduled time. It deletes the staged files and file consent card for which there is no response from user within a set period of time.
 
----
 
-## Microsoft Graph API
+## Microsoft Graph APIs
 
 ### Delegated Permissions
 App service requires the following `Delegated permission`:
 
-|Sr. No.| Use Case | API|  Delegated permissions| API version
+|Sr. No.| Use Case| API|  Delegated permissions| API version
 |--|--|--|--|--|
 | 1. | Search Groups | GET [https://graph.microsoft.com/v1.0/groups?$filter=`condition`](https://docs.microsoft.com/en-us/graph/api/group-list?view=graph-rest-1.0&tabs=http) | Group.Read.All| v1.0
 | 2. | Get App Catalog Id | GET [https://graph.microsoft.com/beta/appCatalogs/teamsApps?$filter=distributionMethod eq 'organization'](https://docs.microsoft.com/en-us/graph/api/teamsapp-list?view=graph-rest-beta&tabs=http) | AppCatalog.Read.All | Beta
@@ -111,8 +108,10 @@ Azure functions require the following `App Permissions` for different use cases:
 | 5. | Get Chat Id | GET [https://graph.microsoft.com/beta/users/`user-id`/teamwork/installedApps/`teamsAppInstallationId`/chat]() | TeamsAppInstallation.ReadWriteForUser.All | Beta
 | 6. | Install app for user | POST [https://graph.microsoft.com/beta/users/`user-id`/teamwork/installedApps](https://docs.microsoft.com/en-us/graph/api/user-add-teamsappinstallation?view=graph-rest-beta&tabs=http) | TeamsAppInstallation.ReadWriteForUser.All | Beta
 
-### Internal API
+## Internal APIs
 
-|Call| API | Type|  Permission| Payload |Purpose| Request| Response
+### Get list of all Employee Resource Groups
+
+| Call| API | Type| Permission| Payload|Purpose| Request| Response
 |--|--|--|--|--|--|--|--|
-|Get All ERGs|/api/resourcegroups/discover|GET|  Valid tenant user| NA |Get list of searchable employee resource groups|| "id": {string:GUID},"type": {enum: Teams/External},"name": "{string up to 100 chars}","description": "{string up to 300 chars}","groupLink": "{string with https:// validation}","imageLink": "{string with https:// validation}","tags": ["string”, “string”, “string”] up to 3 tags","location": "string"
+|Get All ERGs|/api/resourcegroups/discover|GET|  Valid tenant user| NA |Get list of searchable employee resource groups| | "id": {string:GUID},"type": {enum: Teams/External},"name": "{string up to 100 chars}","description": "{string up to 300 chars}","groupLink": "{string with https:// validation}","imageLink": "{string with https:// validation}","tags": ["string”, “string”, “string”] up to 3 tags","location": "string"
