@@ -112,6 +112,6 @@ Azure functions require the following `App Permissions` for different use cases:
 
 ### Get list of all Employee Resource Groups
 
-| Call| API | Type| Permission| Payload|Purpose| Request| Response
-|--|--|--|--|--|--|--|--|
-|Get All ERGs|/api/resourcegroups/discover|GET|  Valid tenant user| NA |Get list of searchable employee resource groups| | "id": {string:GUID},"type": {enum: Teams/External},"name": "{string up to 100 chars}","description": "{string up to 300 chars}","groupLink": "{string with https:// validation}","imageLink": "{string with https:// validation}","tags": ["string”, “string”, “string”] up to 3 tags","location": "string"
+|Sr. No.| Call| API | Type| Permission| Payload|Purpose| Request| Response
+|--|--|--|--|--|--|--|--|--|
+|1. | Get All ERGs|/api/resourcegroups/discover|GET|  Valid tenant user| NA |Get list of searchable employee resource groups| | "id": {string:GUID},"type": {enum: Teams/External},"name": "{string up to 100 chars}","description": "{string up to 300 chars}","groupLink": "{string with https:// validation}","imageLink": "{string with https:// validation}","tags": ["string”, “string”, “string”] up to 3 tags","location": "string"
