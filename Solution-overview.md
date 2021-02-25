@@ -86,15 +86,16 @@ This is a [durable function](https://docs.microsoft.com/en-us/azure/azure-functi
 This is a time trigger function and runs as per the scheduled time. It deletes the staged files and file consent card for which there is no response from user within a set period of time.
 
 
-## Microsoft Graph APIs
+## Microsoft Graph API
 
 ### Delegated Permissions
 App service requires the following `Delegated permission`:
 
-|Sr. No.| Use Case| API|  Delegated permissions| API version
+|Sr. No.| Use Case | API|  Delegated permissions| API version
 |--|--|--|--|--|
 | 1. | Search Groups | GET [https://graph.microsoft.com/v1.0/groups?$filter=`condition`](https://docs.microsoft.com/en-us/graph/api/group-list?view=graph-rest-1.0&tabs=http) | Group.Read.All| v1.0
 | 2. | Get App Catalog Id | GET [https://graph.microsoft.com/beta/appCatalogs/teamsApps?$filter=distributionMethod eq 'organization'](https://docs.microsoft.com/en-us/graph/api/teamsapp-list?view=graph-rest-beta&tabs=http) | AppCatalog.Read.All | Beta
+| 3. | Retrieve a list of the group's owners| GET [https://graph.microsoft.com/beta/groups/{id}/owners](https://docs.microsoft.com/en-us/graph/api/group-list?view=graph-rest-1.0&tabs=http) | Group.Read.All | 
 
 ### App Permissions
 Azure functions require the following `App Permissions` for different use cases:
@@ -112,6 +113,17 @@ Azure functions require the following `App Permissions` for different use cases:
 
 ### Get list of all Employee Resource Groups
 
-|Sr. No.| Call| API | Type| Permission| Payload|Purpose| Request| Response
-|--|--|--|--|--|--|--|--|--|
-|1. | Get All ERGs|/api/resourcegroups/discover|GET|  Valid tenant user| NA |Get list of searchable employee resource groups| | "id": {string:GUID},"type": {enum: Teams/External},"name": "{string up to 100 chars}","description": "{string up to 300 chars}","groupLink": "{string with https:// validation}","imageLink": "{string with https:// validation}","tags": ["string”, “string”, “string”] up to 3 tags","location": "string"
+|Call| API | Type|  Permission| Payload |Purpose| Request| Response
+|--|--|--|--|--|--|--|--|
+|Get All ERGs|/api/resourcegroups/discover|GET|Valid tenant user| NA |Get list of searchable employee resource groups|NA| "id": {string:GUID},"type": {enum: Teams/External},"name": "{string up to 100 chars}","description": "{string up to 300 chars}","groupLink": "{string with https:// validation}","imageLink": "{string with https:// validation}","tags": ["string”, “string”, “string”] up to 3 tags","location": "string"
+|Get All ERGs for admin|/api/resourcegroups|GET|MustBeAdminTeamMembe|NA|Get list of all ERGs available for admin team (comms team)|NA| "groupId": {string:GUID}, "groupType": {enum: Teams/External}, "groupName": "{string up to 100 chars}", "groupDescription": "{string up to 300 chars}", "groupLink": "{string with https:// validation}", "imageLink": "{string with https:// validation}", "tags": "string;string;string up to 3 tags", "location": "string", "includeInSearchResults": "boolean", "approvalStatus": 0, "matchingFrequency": 0
+|New ERG|/api/resourcegroups|POST|Valid tenant user|Employee resource group entity|Insert new group detail entity into azure table storage by validating Team details (if type is Teams) | "groupType": {enum: Teams/External}, "groupName": "{string up to 100 chars}", "groupDescription": "{string up to 300 chars}", "groupLink": "{string with https:// validation}", "imageLink": "{string with https:// validation}", "tags": [“string”, “string”, “string”], // semi-colon separated tags created from client side "location": "string", “includeInSearchResults”: boolean |NA
+|Get ERG|/api/resourcegroups/{id}|GET|Valid tenant user|NA|Fetch ERG details from table storage |NA|"groupId": {string:GUID}, "groupType": {enum: Teams/External}, "groupName": "{string up to 100 chars}", "groupDescription": "{string up to 300 chars}", "groupLink": "{string with https:// validation}", "imageLink": "{string with https:// validation}", "tags": "string;string;string up to 3 tags", "location": "string", "includeInSearchResults": "boolean", "matchingFrequency": 0 
+|Get ERG based on team id|/api/resourcegroups/teams/{teamid}|GET|MustBeTeamMember|Employee resource group entity|Get ERG details based on team id.Usage: in Teams scope where team member can see details about given ERG |NA|"groupId": {string:GUID}, "groupType": {enum: Teams/External}, "groupName": "{string up to 100 chars}", "groupDescription": "{string up to 300 chars}", "groupLink": "{string with https:// validation}", "imageLink": "{string with https:// validation}", "tags": "string;string;string up to 3 tags", "location": "string", "includeInSearchResults": "boolean", "matchingFrequency": 0 
+|Update ERG|/api/ resourcegroups/{id}|PATCH|MustBeTeamOwner |Employee resource group entity|Only selected properties can be updated which will be passed from client |For Team Owners - “includeInSearchResults”: Boolean, “matchingFrequency”: {enum} For Admins - "groupType": {enum: Teams/External}, "groupName": "{string up to 100 chars}", "groupDescription": "{string up to 300 chars}", "groupLink": "{string with https:// validation}", "imageLink": "{string with https:// validation}", "tags": "string;string;string up to 3 tags", // semi-colon separated tags created from client side "location": "string", “includeInSearchResults”: boolean |NA
+|Delete ERG|/api/ resourcegroups/{id}|DELETE|MustBeAdminTeamMember |Request URL will provide the resource group id|Delete from EmployeeResourceGroup and TeamsPairUpMapping table |NA|NA
+|Get Microsoft Team teams details|/api/teamdata/{groupid}|GET|MustBeTeamMember|NA |Get team details|NA|“name”: string,  “description”: string 
+|Validate user team owner|/api/teamdata/{groupid}/owner|GET|MustBeTeamMember|NA|NA|NA|True: when current user is team owner of provided group id . False: when current user is not a team owner of provided group id 
+|Get application settings|Get application settings|GET|Valid tenant user|NA|Get appSettings value required at client level like MicrosoftAppId, Telemetry keys, etc.|NA|“appid”: string 
+|Get app Knowledge base setting|/api/settingsknowledgebase|GET|MustBeAdminTeamMember|NA|Get QnA Maker knowledge base id from storage|NA|“qnamakerknowledgebaseid”: string 
+|KnowledgeBase|/api/knowledgebasesettings|PATCH|MustBeAdminTeamMember|NA|Update QnA Maker knowledge base id from storage|“qnamakerknowledgebaseid”: string |NA
