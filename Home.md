@@ -29,12 +29,16 @@ Here are some of the workflows in action:
 
 1. Discover tab : Employees will be able to discover existing resource groups by using the app in the personal scope
 
+[[/Images/DiscoverGroups.png|Discover groups tab]]
+
 2. Employees will be able to join any group that they wish and able to navigate to the corresponding Teams team for collaboration
 
 3. Employees will be able to ask a question to the bot and get it answered
 
+[[/Images/FAQ.png|Bot response on question by end-user]]
+
 4. Get connected with team members through auto pairing notifications sent by the app
 
-5. The leadership team will be able to broadcast information related to new initiatives, events etc. 
+[[/Images/Icebreaker.png|Auto pairing notifications]]
 
-[Hi-fidelity mockup for each workflow]
+5. The leadership team will be able to broadcast information related to new initiatives, events etc. 
