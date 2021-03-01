@@ -33,6 +33,8 @@ Here are some of the workflows in action:
 
 2. Employees will be able to join any group that they wish and able to navigate to the corresponding Teams team for collaboration
 
+[[/Images/JoinGroup.png|Join a group]]
+
 3. Employees will be able to ask a question to the bot and get it answered
 
 [[/Images/FAQ.png|Bot response on question by end-user]]
@@ -42,3 +44,5 @@ Here are some of the workflows in action:
 [[/Images/Icebreaker.png|Auto pairing notifications]]
 
 5. The leadership team will be able to broadcast information related to new initiatives, events etc. 
+
+[[/Images/BroadcastMessage.png|Broadcast messages or information about events]]
