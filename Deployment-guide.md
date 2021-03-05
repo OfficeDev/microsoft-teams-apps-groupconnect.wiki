@@ -197,20 +197,12 @@ Continuing from the Azure AD app registration page where we ended Step 3.
 
     * Select “Microsoft Graph”, then select **Delegated permissions** and check the following permissions,
         1. **Group.Read.All**
-        2. **AppCatalog.Read.All**
-        3. **Group.ReadWrite.All**
-        4. **offline_access**
-        5. **openid**
-        6. **profile**
-        7. **TeamMember.Read.All**
-        8. **User.Read**
-
+        1. **AppCatalog.Read.All**
+       
     * then select **Application permissions** and check the following permissions,
         1. **Group.Read.All**
-        2. **Group.ReadWrite.All**
-        3. **TeamMember.Read.All**
-        4. **TeamsAppInstallation.ReadWriteForUser.All**
-        5. **User.Read.All**
+        1. **TeamsAppInstallation.ReadWriteForUser.All**
+        1. **User.Read.All**
 
     * Click on **Add Permissions** to commit your changes.
 
