@@ -27,23 +27,24 @@ This table stores all the users information who have installed the personal app.
 | Value         | Description
 | ---           | ---
 | PartitionKey  | Constant value as 'User Data'.
-| RowKey        | The team Id in teams.
+| RowKey        | The user's azure active directory object identifier.
 | Timestamp     | The latest DateTime record.
-| Name         | The team's name.
-| ServiceUrl    | The service URL that can be used to fetch the team's roster.
-| UserId      | The user's Id in teams
-| TenantId        | The teams's tenant identifier.
+| AadId         | The user's azure active directory object identifier.
+| ConversationId| The conversation identifier for the chat between the user and the bot.
+| ServiceUrl    | The user's service URL that can be used to notify the user.
+| TenantId      | The user's tenant identifier.
+| UserId        | The user's Id in teams.
 
 ### AppConfig Collection
 
-The App Config Collection stores the user app Id, service url and knowledgebase id.
+The App Config Collection stores the user app Id, service URL and QnA Maker knowledgebase id.
 
 | Value         | Description
 | ---           | ---
 | PartitionKey  | Constant value as 'Settings'.
-| RowKey        | Constants as "ServiceUrl" or "UserAppId". "ServiceUrl" - The value stored is service url. "UserAppId" - The value stored is user app Id. “knowledgeBaseId” – The FAQ knowledge base Id.
+| RowKey        | Constants as "ServiceUrl" or "UserAppId". "ServiceUrl" - The value stored is service URL. "UserAppId" - The value stored is user app Id. “knowledgeBaseId” – The FAQ knowledge base Id.
 | Timestamp     | The latest DateTime record.
-| Name         | The team's name
+| Value         | Value stored based on row key
 
 ### Notification Data
 
@@ -51,7 +52,7 @@ The Notification Collection stores the notification data.
 
 | Value             | Description
 | ---               | ---
-| PartitionKey      | Constants as "DraftNotifications" or "SendingNotifications" or "SentNotifications" or "GlobalSendingNotificationData". "DraftNotifications" - The notification is stored in this partition when it is in draft state. "SendingNotifications" - This partition stores the notifcation entry that is used for sending the notification and serialized JSON content. "SentNotifications" - The notification is moved to this partition when it is sent to the recipient. "GlobalSendingNotificationData" - This partition stores the Retry Delay time when the system is being throttled.
+| PartitionKey      | Constants as "DraftNotifications" or "SendingNotifications" or "SentNotifications" or "GlobalSendingNotificationData". "DraftNotifications" - The notification is stored in this partition when it is in draft state. "SendingNotifications" - This partition stores the notification entry that is used for sending the notification and serialized JSON content. "SentNotifications" - The notification is moved to this partition when it is sent to the recipient. "GlobalSendingNotificationData" - This partition stores the Retry Delay time when the system is being throttled.
 | RowKey            | The notification unique identifier.
 | Timestamp         | The latest DateTime record.
 | Id                | The notification identifier.
@@ -85,7 +86,7 @@ The Notification Collection stores the notification data.
 
 ### SentNotification Data
 
-The SentNotification Collection stores the sent notification data.
+The SentNotification collection stores the sent notification data.
 
 | Value             | Description
 | ---               | ---
@@ -122,25 +123,26 @@ This table stores the information for the Employee Resource Groups created by en
 
 | Value             | Description
 | ---               | ---
-| Partition Key (Group Type)      | This represents the partition key of the azure storage table - Type of the group either External or Teams.
+| Partition Key  (Group)   | This represents the partition key of the azure storage table - Type of the group either External or Teams.
 | RowKey            | Represents the unique group id of each row.
 | Timestamp         | The latest DateTime record.
 | GroupId           | Same as Row key.
 | GroupName         | Represents the employee resource group name or team name.
 | GroupDescription  | Represents the employee resource group description or team description.
+| GroupType         | Represents group type enum i.e. Teams=0 and Others=1.
 | GroupLink         | Represents the external link or team link.
 | ImageLink         | Represents the image link.
-| Tags              | Semicolon separated tags added by user.
+| TeamId            | Represents the unique Microsoft Team id (19:xxx)
+| Tags              | List of tags in JSON format.
 | Location          | Represents the location of the user.
 | IncludeInSearchResults | True if search wants to be enabled not false. Only search enabled groups are available to all end users.
-| IsDeleted         | True if group moved to deleted state not false. It will not be permanently deleted from storage instead a flag will set as deleted. Deleted group members will not be considered for any pair-up meetings.
 | ApprovalStatus    | Admin team member can Approve/Reject any ERG request to make it searchable. InProgress=0, Approve =1, Rejected=2.
-| MatchingFrequency | Pair up matching frequency for each team. It can be updated/modified by Admin team or respective team owners Weekly = 0 ,Monthly = 1.
+| MatchingFrequency | Pair up matching frequency for each team. It can be updated/modified by Admin team or respective team owners Weekly = 0, Monthly = 1.
+| IsProfileMatchingEnabled | Represent whether pair-up profile matching is enabled or not for a given Team.
 | CreatedOn         | Contains the date time of Group creation.
-| Created By UserPrincipalName   | The email address of the end user who created group..
-| Created By ObjectId    | The AAD Object Id of user who created group
-| Updated On        | Last date time on which group was updated.
-| Updated By ObjectId           | The AAD Object Id of user who created group.
+| CreatedByObjectId    | The AAD Object Id of user who created group
+| UpdatedOn        | Last date time on which group was updated.
+| UpdatedByObjectId           | The AAD Object Id of user who recently updated the group details.
 
 ### Pair-up Mapping Data
 
@@ -148,10 +150,9 @@ The table stores all the pair up mapping between users and Teams.
 
 | Value         | Description
 | ---           | ---
-| PartitionKey  | Team Id (19:xxx).
-| RowKey        | User object identifier.
+| PartitionKey  | User object identifier.
+| RowKey        | TeamID is the unique identifier related to the specific team of which the user is a part of.
 | Timestamp     | The latest DateTime record.
-| TeamId        | TeamID is the unique identifier related to the specific team of which the user is a part of.
+| TeamId        | TeamID is the unique identifier related to the specific team of which the user is a part of (same as row key).
 | IsPaused      | Flag set by the user to be picked for next pair up matching for that team.
-| UserId        | This is the unique identifier of a user.
-| TenantId      | Microsoft O365 Tenant ID.
+| UserId        | This is the unique identifier of a user (same as partition key).
