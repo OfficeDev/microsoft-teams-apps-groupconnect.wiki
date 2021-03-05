@@ -144,7 +144,7 @@ This table stores the information for the Employee Resource Groups created by en
 | UpdatedOn        | Last date time on which group was updated.
 | UpdatedByObjectId           | The AAD Object Id of user who recently updated the group details.
 
-### Pair-up Mapping Data
+### TeamUserPairUpMapping data
 
 The table stores all the pair up mapping between users and Teams.
 
@@ -156,3 +156,18 @@ The table stores all the pair up mapping between users and Teams.
 | TeamId        | TeamID is the unique identifier related to the specific team of which the user is a part of (same as row key).
 | IsPaused      | Flag set by the user to be picked for next pair up matching for that team.
 | UserId        | This is the unique identifier of a user (same as partition key).
+
+
+### Feedback
+
+The table stores the feedback provided by end users
+
+| Value         | Description
+| ---           | ---
+| PartitionKey  | User object identifier
+| RowKey        | Unique GUID generated for each feedback
+| Timestamp     | The latest DateTime record.
+| Feedback      | Feedback text provided by user up to 500 characters
+| FeedbackId    | Unique GUID generated for each feedback (same as row key)
+| SubmittedOn   | TimeStamp on which record is saved
+
