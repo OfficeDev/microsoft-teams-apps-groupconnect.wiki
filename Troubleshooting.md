@@ -3,7 +3,7 @@
 ## Generic possible issues
 There are certain issues that can arise that are common to many of the app templates. Please check [here](https://github.com/OfficeDev/microsoft-teams-stickers-app/wiki/Troubleshooting) for reference to these.
 
-# Problems deploying to Azure
+## Problems deploying to Azure
 
 ## 1. Code deployment failure
 ```
@@ -35,17 +35,37 @@ There are certain issues that can arise that are common to many of the app templ
 The resource type `Microsoft.Web/sites/sourcecontrols` failed to deploy. The transitive dependency set of the front-end web app pulls in over 1,000 NPM packages, and sometimes there is an error fetching all of the packages.
 
 #### Fix
-![Screenshot of refreshing code deployment](images/troubleshooting_sourcecontrols.png)
+[[/Images/troubleshooting_sourcecontrols.png|Source control]]
 1. Go to the "Deployment center" section of the app service that failed to deploy.
 2. Click on "Sync" to restart the deployment.
 
 If you had to do this, you may not have received the **botId** and **appDomain** values at the end of the deployment. To find them, go to the "Configuration" section of your Web App.
 
 * **botId:** This is the Microsoft Application ID for the Diversity and Inclusion app. It can be found in the "MicrosoftAppId" field of your configuration e.g. 5630f8a2-c2a0-4cda-bdfa-c2fa87654321. For the following steps, it will be referred to as %botId%.
-* **appDomain:** This is the base domain for theDiversity and Inclusion app. It is the value in the "AzureAd:ApplicationIdURI" field of your configuration without the "api://" e.g. appName.azurefd.net. For the following steps, it will be referred to as %appDomain%.
+* **appDomain:** This is the base domain for the Diversity and Inclusion app. It is the value in the "AzureAd:ApplicationIdURI" field of your configuration without the "api://" e.g. appName.azurefd.net. For the following steps, it will be referred to as %appDomain%.
+
+### Delete node modules
+If the deployment failed even after retry, then please follow below steps to clear node modules: 
+1. Go to the "Deployment center" section of the app service. 
+2. Click on the commit id > click Show Logs... for Running deployment command... in the flyout menu > Copy the log (this would be helpful to raise issue in GitHub if not resolved)
+3. At the bottom of log, if you see npm error codes then it is likely the node module issue and you would require to clean it in app service. 
+[[/Images/DeploymentCenter.png|Deployment center show logs]]
+
+4. Go to "Advanced Tools" section of the app service and hit "Go".
+[[/Images/GoToKudu.png| Go to Kudu from app service menu]]
+
+5. Select Debug console from menu and select CMD from dropdown menu
+[[/Images/GoToCmdMenu.png| Go to cmd menu in kudu]]
+
+6. Once redirected to console page, select folder site > repository > Source > Microsoft.Teams.Apps.DIConnect (or DIConnect) > ClientApp 
+[[/Images/GoToNodeModule.png| Go to node module]]
+
+7. On the file section, click on - icon to delete node_modules folder.
+[[/Images/DeleteNodeModules.png| Delete node modules]]
+
+8. Once done go back to Azure portal under Deployment center and hit sync again. This will retrigger the node module creation. 
 
 We are currently looking into how to make this process more resilient to intermittent failures.
-
 
 ## 2. Forgetting the botId or appDomain
 If you forgot the your **botId** and **appDomain** values from the end of the deployment. You can find them in the "Configuration" section of your Web App.
