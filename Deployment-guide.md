@@ -21,8 +21,8 @@ To begin, you will need:
     * Service Bus
     * QnA Maker cognitive service
     * Application Insights
-* A team with the users who will be sending messages with this app. (You can add or remove team members later!)
-* A copy of the Diversity & Inclusion Connect app GitHub repo (https://github.com/OfficeDev/microsoft-teams-apps-diversityandinclusion-preview-)
+* A team of Adminstrators which will be used to send ERG group registration and End-user feedback notifications. (You can add or remove team members later!)
+* A copy of the Diversity and Inclusion app GitHub [repo](https://github.com/OfficeDev/microsoft-teams-apps-diversityandinclusion-preview-)
 * A reasonable set of Question and Answer pairs to set up the knowledge base for the bot.
 
 > **NOTE:** If you plan to use a custom domain name instead of relying on Azure Front Door, read the instructions [here](Custom-domain-option) first.
@@ -38,7 +38,7 @@ Register an Azure AD application in your tenant's directory.
 1. Log in to the Azure Portal for your subscription, and go to the [App registrations](https://portal.azure.com/#blade/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade/RegisteredApps) blade.
 
 1. Click **New registration** to create an Azure AD application.
-    - **Name**: Name of your Teams App - if you are following the template for a default deployment, we recommend "Diversity & Inclusion Connect".
+    - **Name**: Name of your Teams App - if you are following the template for a default deployment, we recommend "Diversity and Inclusion".
     - **Supported account types**: Select "Accounts in any organizational directory" (*refer image below*).
     - Leave the "Redirect URI" field blank for now.
 
@@ -75,7 +75,7 @@ Register an Azure AD application in your tenant's directory.
 
 1. When prompted, log in to your Azure subscription.
 
-1. Azure will create a "Custom deployment" based on the Diversity & Inclusion Connect ARM template and ask you to fill in the template parameters.
+1. Azure will create a "Custom deployment" based on the associated ARM template and ask you to fill in the template parameters.
 
     > **Note:** Please ensure that you don't use underscore (_) or space in any of the field values otherwise the deployment may fail.
 
@@ -98,10 +98,11 @@ Register an Azure AD application in your tenant's directory.
 1. Update the following fields in the template:
     1. **Bot Client ID**: The application (client) ID of the Microsoft Teams bot app. (from Step 1)
     2. **Bot Client Secret**: The client secret of the Microsoft Teams bot app. (from Step 1)
-    3. **Tenant Id**: The tenant ID. (from Step 1)
-    4. **Proactively Install User App [Optional]**: Default value is `true`. You may set it to `false` if you want to disable the feature.
-    5. **User App ExternalId [Optional]**: Default value is `148a66bb-e83d-425a-927d-09f4299a9274`. This **MUST** be the same `id` that is in the Teams app manifest for the user app.
-    6. **DefaultCulture, SupportedCultures [Optional]**: By default the application contains `en-US` resources. You may add/update the resources for other locales and update this configuration if desired.
+    3. **Team Link**: This is a link to the team of Administrators/D&I Leadership to which the app will send ERG approval and End-user feedback notifications. Please ensure this is a Teams link which starts with "https://teams.microsoft.com/l/team". Navigate to a team of your choice on Teams and click on ellipsis (...), and in the resulting menu click on 'Get link to team' to copy the team link.
+    4. **Tenant Id**: The tenant ID. (from Step 1)
+    5. **Proactively Install User App [Optional]**: Default value is `true`. You may set it to `false` if you want to disable the feature.
+    6. **User App ExternalId [Optional]**: Default value is `148a66bb-e83d-425a-927d-09f4299a9274`. This **MUST** be the same `id` that is in the Teams app manifest for the user app.
+    7. **DefaultCulture, SupportedCultures [Optional]**: By default the application contains `en-US` resources. You may add/update the resources for other locales and update this configuration if desired.
 
     > **Note:** Make sure that the values are copied as-is, with no extra spaces. The template checks that GUIDs are exactly 36 characters.
 
@@ -118,8 +119,8 @@ Register an Azure AD application in your tenant's directory.
     > If the deployment fails, see [this section](https://github.com/OfficeDev/microsoft-teams-apps-diversityandinclusion-preview-/wiki/Troubleshooting#1-code-deployment-failure) of the Troubleshooting guide.
 
 1. Once the deployment is successfully completed, go to the deployment's "Outputs" tab, and note down the follwing values. We will need them later.
-    * **botId:** This is the Microsoft Application ID for the Diversity & Inclusion Connect app. For the following steps, it will be referred to as `%botId%`.
-    * **appDomain:** This is the base domain for the Diversity & Inclusion Connect app. For the following steps, it will be referred to as `%appDomain%`.
+    * **botId:** This is the Microsoft Application ID for the Diversity and Inclusion app. For the following steps, it will be referred to as `%botId%`.
+    * **appDomain:** This is the base domain for the Diversity and Inclusion app. For the following steps, it will be referred to as `%appDomain%`.
 
 > **IMPORTANT:** If you plan to use a custom domain name instead of relying on Azure Front Door, read the instructions [here](Custom-domain-option) before continuing any further.
 
@@ -135,7 +136,8 @@ Register an Azure AD application in your tenant's directory.
 
     1. Add a new entry to **Redirect URIs**:
         - **Type**: Web
-        - **Redirect URI**: Enter `https://%appDomain%/signin-simple-end` for the URL e.g. `https://appName.azurefd.net/signin-simple-end`
+        - **Redirect URI**: Enter `https://%appDomain%/signin-simple-end` for the URL e.g. `https://appName.azurefd.net/signin-simple-end
+        - **Front-channel logout URL**: Keep it blank
 
     1. Under **Implicit grant**, check **ID tokens**.
 
@@ -221,9 +223,11 @@ Continuing from the Azure AD app registration page where we ended Step 3.
 
 ## 5. Create the QnA Maker knowledge base
 
-Create a knowledge base, following the instructions in the [QnA Maker documentation](https://docs.microsoft.com/en-us/azure/cognitive-services/qnamaker/tutorials/create-publish-query-in-portal#create-a-knowledge-base).
+1. Create a knowledge base, following the instructions in the [QnA Maker documentation](https://docs.microsoft.com/en-us/azure/cognitive-services/qnamaker/tutorials/create-publish-query-in-portal#create-a-knowledge-base).
 
-Skip the step, "Create a QnA service in Microsoft Azure", because the ARM template that you deployed in Step 2 "Deploy to your Azure subscription" already created the QnA service. Proceed directly to the next step, "Connect your QnA service to your KB".
+1. Once you have signed-in to [QnaMakerAI](https://www.qnamaker.ai/), click on 'Create a knowledge base' at the top.
+
+1. In the resulting screen, Skip the step, "Create a QnA service in Microsoft Azure", because the ARM template that you deployed in Step 2 "Deploy to your Azure subscription" already created the QnA service. Proceed directly to the next step, "Connect your QnA service to your KB".
 
 Use the following values when connecting to the QnA service:
 
@@ -233,20 +237,30 @@ Use the following values when connecting to the QnA service:
 
 [[https://docs.microsoft.com/en-us/azure/cognitive-services/qnamaker/media/qnamaker-tutorial-create-publish-query-in-portal/create-kb-step-2.png| Settings page]]
 
+1. Add a Name to your Knowledge base.
+
 ### Multi-Turn Enablement
 With the new updates, the knowledge base can now support multi-turn conversations. To understand the basics of multi-turn conversations, navigate to the [QnA Maker documentation](https://docs.microsoft.com/en-us/azure/cognitive-services/QnAMaker/how-to/multiturn-conversation#what-is-a-multi-turn-conversation) to understand about multi-turn conversations. To enable multi-turn on the newly created knowledge base, go to this [link](https://docs.microsoft.com/en-us/azure/cognitive-services/QnAMaker/how-to/multiturn-conversation#create-a-multi-turn-conversation-from-a-documents-structure) to enable multi-turn extraction on the knowledge base. 
 
 * Note: For best practices with regards to formatting and document structure, please follow these [guidelines](https://docs.microsoft.com/en-us/azure/cognitive-services/QnAMaker/how-to/multiturn-conversation#building-your-own-multi-turn-document).
 
-After [publishing the knowledge base](https://docs.microsoft.com/en-us/azure/cognitive-services/qnamaker/tutorials/create-publish-query-in-portal#publish-to-get-knowledge-base-endpoints), note the knowledge base ID (see screenshot).
+1. Click on 'Create your KB'. In the next screen you will be prompted to add QnA pairs to the KB.
+
+[[/Images/ConfigureQnA_2.png | Configure Knowledge base]]
+
+1. Once you are done adding QnA pairs, click on 'Save and train' and once it is saved, click on 'Publish'.
+
+1. The page will show a success message once the service has been deployed. Note down the KB Id, you will need it in the next step. The KB Id is a GUID and it will be displayed on the screen in the following format   POST /knowledgebases/{KB_Id}/generateAnswer.
+
+> For more details on publishing the knowledge [see here](https://docs.microsoft.com/en-us/azure/cognitive-services/qnamaker/tutorials/create-publish-query-in-portal#publish-to-get-knowledge-base-endpoints).
 
 [[/Images/kb_publishing.png | Publish KB]]
 
-Remember the knowledge base ID: we will need it in the next step.
+Save the knowledge base ID. We will need it in the next step.
 
 ## 6. Create the Teams app packages
 
-Diversity & Inclusion connect app comes with 2 applications – Author, User. The Author application is intended for employees who create and send messages in the organization, and the User application is intended for employees who receive the messages.
+Diversity and Inclusion app comes with 2 applications – Author, User. The Author application is intended for employees who create and send messages in the organization, and the User application is intended for employees who receive the messages.
 
 Create two Teams app packages: one to be installed to an Authors team and other for recipients to install personally and/or to teams.
 
@@ -271,31 +285,78 @@ Create two Teams app packages: one to be installed to an Authors team and other 
 1. Copy the `manifest_authors.json` file to a file named `manifest.json`.
 
 1. Create a ZIP package with the `manifest.json`,`color.png`, and `outline.png`. The two image files are the icons for your app in Teams.
-    * Name this package `diversity-&-inclusion-connect-authors.zip`, so you know that this is the app for the author teams.
+    * Name this package `diversity-and-inclusion-authors.zip`, so you know that this is the app for the author teams.
     * Make sure that the 3 files are the _top level_ of the ZIP package, with no nested folders.  
   
     [[/Images/file-explorer.png|File explorer]]
 
 1. Delete the `manifest.json` file.
 
-Repeat the steps above but with the file `Manifest\manifest_users.json`. Note: you will not need to change anything for the configurationUrl or webApplicationInfo section because the recipients app does not have the configurable tab. Name the resulting package `diversity-&-inclusion-connect-users.zip`, so you know that this is the app for the recipients.
+Repeat the steps above but with the file `Manifest\manifest_users.json`. Note: you will not need to change anything for the configurationUrl or webApplicationInfo section because the recipients app does not have the configurable tab. Name the resulting package `diversity-and-inclusion-users.zip`, so you know that this is the app for the recipients.
 
 ## 6. Install the apps in Microsoft Teams
 
-1. Install the authors app (the `diversity-&-inclusion-connect-authors.zip` package) to your team of message authors.
+1. Install the authors app (the `diversity-&-inclusion-connect-authors.zip` package) to your team of Administrators.
     * If your tenant has sideloading apps enabled, you can install your app by following the instructions [here](https://docs.microsoft.com/en-us/microsoftteams/platform/concepts/apps/apps-upload#load-your-package-into-teams).
 
-> **IMPORTANT:** We recommend installing the authors app to the appropriate team as a custom (sideloaded) app. Do NOT use [app permission policies](https://docs.microsoft.com/en-us/microsoftteams/teams-app-permission-policies) to restrict access to this app to the members of the authors team. Otherwise, members of the authoring team may not receive messages sent from Diversity & Inclusion Connect app.
+> **IMPORTANT:** We recommend installing the 'Diversity and Inclusion (Comms)' app in the team whose ID was provided during the app installation as a custom (sideloaded) app. Do NOT use [app permission policies](https://docs.microsoft.com/en-us/microsoftteams/teams-app-permission-policies) to restrict access to this app to the members of the authors team. Otherwise, members of the authoring team may not receive messages sent from Diversity and Inclusion app.
 
-1. Add the configurable tab to the team of authors, so that they can compose and send messages.
 
-1. [Upload](https://docs.microsoft.com/en-us/microsoftteams/tenant-apps-catalog-teams) the User app to your tenant's app catalog so that it is available for everyone in your tenant to install.
+1. [Upload](https://docs.microsoft.com/en-us/microsoftteams/tenant-apps-catalog-teams) the 'Diversity and Inclusion' app to your tenant's app catalog so that it is available for everyone in your tenant to install.
 > **IMPORTANT:** Proactive app installation will work only if you upload the User app to your tenant's app catalog.
 
+<!---
 1. Install the User app (the `diversity-&-inclusion-connect-users.zip` package) to the users and teams that will be the target of messages. 
 > If `proactiveAppInstallation` is enabled, you may skip this step. The service will install the app for all the recipients when authors send a message.
 
----
+-->
+
+
+## 7. Setting up the app for use
+
+### Setup Communications tab
+
+1. Navigate to the team in which the app is installed and select the appropriate channel. 
+
+2. Click on the ‘+’ icon at the top of the channel. It will show you a list of Apps that are available for you to pin as a tab. 
+
+3. Select 'Diversity and Inclusion (Comms)' from the list and click on 'Add'.
+
+[[/Images/CommsTab_1.png|Add the communications tab to the team]]
+
+4. In the resulting step you will the see the option to select the type of the configurable tab. Select 'Add a Diversity comms tab'.
+
+[[/Images/CommsTab_2.png|Select communications tab]]
+
+5. You will be able to broadcast messages to all the users using this tab.
+
+
+### Setup Group management tab
+
+1. Navigate to the team in which the app is installed and select the appropriate channel.
+
+2. Click on the ‘+’ icon at the top of the channel. It will show you a list of Apps that are available for you to pin as a tab. 
+
+3. Select 'Diversity and Inclusion (Comms)' from the list and click on 'Add'.
+
+[[/Images/GroupMgmt_1.png|Add a group managment tab]]
+
+4. In the resulting step, you will the see the option to select the type of the configurable tab. Select 'Add a Manage groups tab'.
+
+[[/Images/GroupMgmt_2.png|Add a group managment tab]]
+
+5. You will be able to see and manage all the groups registered in the app.
+
+
+### Configure the Knowledge base ID
+
+1. Navigate to the Group management tab
+
+2. Click on 'Configure knowledge base' button at the top of the tap and specify the ID of the knowledge base which you configured during app installation. BY default, it will be blank.
+
+3. Enter the Knowledge base Id (GUID) and click on 'Save. 'This will make the personal app to point to the correct QnA service.
+
+Once you have completed these steps, please refer to [Getting started](https://github.com/OfficeDev/microsoft-teams-apps-diversityandinclusion-preview-/wiki/Getting-started) page for guidance on how to use the app.
 
 # Troubleshooting
 Please see our [Troubleshooting](Troubleshooting) page.
