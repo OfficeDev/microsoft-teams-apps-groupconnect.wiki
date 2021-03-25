@@ -256,7 +256,7 @@ With the new updates, the knowledge base can now support multi-turn conversation
 
 > For more details on publishing the knowledge [see here](https://docs.microsoft.com/en-us/azure/cognitive-services/qnamaker/tutorials/create-publish-query-in-portal#publish-to-get-knowledge-base-endpoints).
 
-[[/Images/kb_publishing.png | Publish KB]]
+[[/Images/kb_publishing.PNG | Publish KB]]
 
 Save the knowledge base ID. We will need it in the next step.
 
