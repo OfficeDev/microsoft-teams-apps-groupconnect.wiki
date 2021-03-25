@@ -29,14 +29,19 @@ The personal app has 1 tab associated with it:
 
 1. You can register a new ERG by clicking on the 'Register ERG' at the top-left corner of the tab. On click, a task module as shown in the image below will be displayed.
 
-[[/Images/RegisterERG.png|Register ERGs]]
+ [[/Images/RegisterERG.png|Register ERGs]]
 
-    The properties are described below:
+ The properties are described below:
 
      - Group Type : Denotes the type of the ERG group. You'll have two options
          -  Teams: The group will need to have a corresponding team in Microsoft Teams as a prerequisite before the group can be registered
-         -  Other: This is for groups which are external to Microsoft Teams like SharePoint, Yammer etc. 
-     - Image link : The http path of the image which you want to use for the cover image of the tile
+         -  Other: This is for groups which are external to Microsoft Teams like SharePoint, Yammer etc.
+     - Team/Group link: This is a link to the team in Microsoft Teams created for the resource group. For groups external to Teams, it will be a http:// link which will open the link in the browser on click of the resource group tile.
+     > **NOTE:** In both cases the group needs to be created before it can be registered/added in the app.
+
+     - Team/Group name: If the Group type is Teams, then the team name would be pre-filled with the name of the team pointed by the Team Id. You have an option to edit it though. If the Group type is Other, then you will need to specify a name. 
+     - Team/Group description: If the Group type is Teams, then the team description would be pre-filled with the description of the team pointed by the Team Id. You have an option to edit it though. If the Group type is Other, then you will need to specify a description. 
+     - Image link: The http path of the image which you want to use for the cover image of the tile
      - Tags: Text snippets used to categorize the topic of the ERG. A maximum of 3 tags can be added with a maximum limit of 20 characters per tag
      - Location: The region to which the group belongs to
      - Search enabled : Enable this setting to allow your group to appear in the personal tab which displays all the groups. If set to false, the group will not be searchable and publicly seen in the tab
@@ -60,7 +65,7 @@ The personal app has 1 tab associated with it:
 
 [[/Images/ShareFeedback_2.png|Feedback shared notification in the team]]
 
-4. The Knowledge base will be enriched by the Group owners or the leadership team directly using the QnA maker service portal. Currently there is no provision to update the Knowledge base using the app.
+4. The Knowledge base can be enriched by the Group owners or the leadership team directly using the QnA maker service portal. Currently there is no provision to update the Knowledge base using the app.
 
 ### Get pairing notifications if it is enabled by the Group owners or leadership
 
@@ -73,7 +78,7 @@ The personal app has 1 tab associated with it:
 3. The users will have the option of 
     - Setup a meeting with the person
     - Initiate a 1:1 chat or
-    - Pause the matching notifications. You will be able to paise matches for all the groups you are a part of or for specific groups
+    - Pause the matching notifications. You will be able to pause matches for all the groups you are a part of or for specific groups
 
 [[/Images/ProfileMatching.png|Profile matching notifications in the personal app]]
 

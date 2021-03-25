@@ -136,7 +136,7 @@ Register an Azure AD application in your tenant's directory.
 
     1. Add a new entry to **Redirect URIs**:
         - **Type**: Web
-        - **Redirect URI**: Enter `https://%appDomain%/signin-simple-end` for the URL e.g. `https://appName.azurefd.net/signin-simple-end
+        - **Redirect URI**: Enter `https://%appDomain%/signin-simple-end` for the URL e.g. https://[BaseResourceName].azurewebsites.net/signin-simple-end
         - **Front-channel logout URL**: Keep it blank
 
     1. Under **Implicit grant**, check **ID tokens**.
@@ -145,15 +145,17 @@ Register an Azure AD application in your tenant's directory.
 
 1. Back under **Manage**, click on **Expose an API**.
 
-    1. Click on the **Set** link next to **Application ID URI**, and change the value to `api://%appDomain%` e.g. `api://appName.azurefd.net`.
+    1. Click on the **Set** link next to **Application ID URI**, and change the value to `api://%appDomain%` e.g. `api://[BaseResourceName].azurewebsites.net`.
 
     1. Click **Save** to commit your changes.
 
     1. Click on **Add a scope**, under **Scopes defined by this API**. In the flyout that appears, enter the following values:
         * **Scope name:** access_as_user
         * **Who can consent?:** Admins and users
-        * **Admin and user consent display name:** Access the API as the current logged-in user
-        * **Admin and user consent description:**  Access the API as the current logged-in user
+        * **Admin consent display name:** Access the API as the current logged-in user
+        * **Admin consent description:** Allows Teams to call the app’s web APIs as the current user
+        * **User consent display name:** Access the API as the current logged-in user
+        * **User consent description:** Allows Teams to call the app’s web APIs as the current user
 
     1. Click **Add scope** to commit your changes.
 
@@ -203,7 +205,7 @@ Continuing from the Azure AD app registration page where we ended Step 3.
        
     * then select **Application permissions** and check the following permissions,
         1. **Group.Read.All**
-        1. **TeamsAppInstallation.ReadWriteForUser.All**
+        1. **TeamsAppInstallation.ReadWriteSelfForUser.All**
         1. **User.Read.All**
 
     * Click on **Add Permissions** to commit your changes.
@@ -274,13 +276,15 @@ Create two Teams app packages: one to be installed to an Authors team and other 
     * `developer.privacyUrl`
     * `developer.termsOfUseUrl`
 
-1. Change the `<<appDomain>>` placholder in the configurationUrl setting to be the `%appDomain%` value e.g. "`https://appName.azurefd.net/configtab`".
+1. Change the <<appDomain>> placeholder in the configurationUrl setting to be the %appDomain% value e.g. "https://[BaseResourceName].azurewebsites.net/configtab".
 
-1. Change the `<<botId>>` placeholder in the botId setting to be the `%botId%` value - this is your Azure AD application's ID from above. This is the same GUID that you entered in the template under "Bot Client ID". Please note that there are two places in the manifest (for authors) where you will need to update Bot ID.
+1. Change the <<appDomain>> placeholder in the validDomains setting to be the %appDomain% value e.g. "[BaseResourceName].azurewebsites.net".
 
-1. Change the `<<appDomain>>` placeholder in the validDomains setting to be the `%appDomain%` value e.g. "`appName.azurefd.net`".
+1. Change the <<appDomain>> placeholder in the resource setting of the webApplicationInfo section to be the %appDomain% value e.g. "api://[BaseResourceName].azurewebsites.net"
 
-1. Change the `<<botId>>` placeholder in the id setting of the webApplicationInfo section to be the `%botId%` value. Change the `<<appDomain>>` placeholder in the resource setting of the webApplicationInfo section to be the `%appDomain%` value e.g. "`api://appName.azurefd.net`".
+1. Change the <<botId>> placeholder in the botId setting to be the `%botId%` value - this is your Azure AD application's ID from above. This is the same GUID that you entered in the template under "Bot Client ID". Please note that there are two places in the manifest (for authors) where you will need to update Bot ID.
+
+1. Change the <<botId>> placeholder in the id setting of the webApplicationInfo section to be the %botId% value. 
 
 1. Copy the `manifest_authors.json` file to a file named `manifest.json`.
 
