@@ -276,15 +276,15 @@ Create two Teams app packages: one to be installed to an Authors team and other 
     * `developer.privacyUrl`
     * `developer.termsOfUseUrl`
 
-1. Change the <<appDomain>> placeholder in the configurationUrl setting to be the %appDomain% value e.g. "https://[BaseResourceName].azurewebsites.net/configtab".
+1. Change the `<<appDomain>>` placeholder in the configurationUrl setting to be the %appDomain% value e.g. "https://[BaseResourceName].azurewebsites.net/configtab".
 
-1. Change the <<appDomain>> placeholder in the validDomains setting to be the %appDomain% value e.g. "[BaseResourceName].azurewebsites.net".
+1. Change the `<<appDomain>>` placeholder in the validDomains setting to be the %appDomain% value e.g. "[BaseResourceName].azurewebsites.net".
 
-1. Change the <<appDomain>> placeholder in the resource setting of the webApplicationInfo section to be the %appDomain% value e.g. "api://[BaseResourceName].azurewebsites.net"
+1. Change the `<<appDomain>>` placeholder in the resource setting of the webApplicationInfo section to be the %appDomain% value e.g. "api://[BaseResourceName].azurewebsites.net"
 
-1. Change the <<botId>> placeholder in the botId setting to be the `%botId%` value - this is your Azure AD application's ID from above. This is the same GUID that you entered in the template under "Bot Client ID". Please note that there are two places in the manifest (for authors) where you will need to update Bot ID.
+1. Change the `<<botId>>` placeholder in the botId setting to be the `%botId%` value - this is your Azure AD application's ID from above. This is the same GUID that you entered in the template under "Bot Client ID". Please note that there are two places in the manifest (for authors) where you will need to update Bot ID.
 
-1. Change the <<botId>> placeholder in the id setting of the webApplicationInfo section to be the %botId% value. 
+1. Change the `<<botId>>` placeholder in the id setting of the webApplicationInfo section to be the %botId% value. 
 
 1. Copy the `manifest_authors.json` file to a file named `manifest.json`.
 
