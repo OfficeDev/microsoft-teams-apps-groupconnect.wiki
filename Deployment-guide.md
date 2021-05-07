@@ -21,11 +21,9 @@ To begin, you will need:
     * Service Bus
     * QnA Maker cognitive service
     * Application Insights
-* A team of Adminstrators which will be used to send ERG group registration and End-user feedback notifications. (You can add or remove team members later!)
-* A copy of the Diversity and Inclusion app GitHub [repo](https://github.com/OfficeDev/microsoft-teams-apps-diversityandinclusion-preview-)
+* A team of Administrators which will be used to send ERG group registration and End-user feedback notifications. (You can add or remove team members later!)
+* A copy of the Diversity and Inclusion app GitHub [repo](https://github.com/OfficeDev/microsoft-teams-apps-diversityandinclusion)
 * A reasonable set of Question and Answer pairs to set up the knowledge base for the bot.
-
-> **NOTE:** If you plan to use a custom domain name instead of relying on Azure Front Door, read the instructions [here](Custom-domain-option) first.
 
 - - -
 
@@ -65,7 +63,6 @@ Register an Azure AD application in your tenant's directory.
 
     We recommend that you copy the values, we will need them later.
 
-    
     [[/Images/multitenant_app_overview_2.png|Azure AD app overview page]]
 
 ## 2. Deploy to your Azure subscription
@@ -121,8 +118,6 @@ Register an Azure AD application in your tenant's directory.
 1. Once the deployment is successfully completed, go to the deployment's "Outputs" tab, and note down the follwing values. We will need them later.
     * **botId:** This is the Microsoft Application ID for the Diversity and Inclusion app. For the following steps, it will be referred to as `%botId%`.
     * **appDomain:** This is the base domain for the Diversity and Inclusion app. For the following steps, it will be referred to as `%appDomain%`.
-
-> **IMPORTANT:** If you plan to use a custom domain name instead of relying on Azure Front Door, read the instructions [here](Custom-domain-option) before continuing any further.
 
 ## 3. Set-up Authentication
 
