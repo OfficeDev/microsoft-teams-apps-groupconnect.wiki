@@ -42,7 +42,7 @@ The resource type `Microsoft.Web/sites/sourcecontrols` failed to deploy. The tra
 If you had to do this, you may not have received the **botId** and **appDomain** values at the end of the deployment. To find them, go to the "Configuration" section of your Web App.
 
 * **botId:** This is the Microsoft Application ID for the Diversity and Inclusion app. It can be found in the "MicrosoftAppId" field of your configuration e.g. 5630f8a2-c2a0-4cda-bdfa-c2fa87654321. For the following steps, it will be referred to as %botId%.
-* **appDomain:** This is the base domain for the Diversity and Inclusion app. It is the value in the "AzureAd:ApplicationIdURI" field of your configuration without the "api://" e.g. appName.azurefd.net. For the following steps, it will be referred to as %appDomain%.
+* **appDomain:** This is the base domain for the Diversity and Inclusion app. It is the value in the "AzureAd:ApplicationIdURI" field of your configuration without the "api://" e.g. appName.azurewebsites.net. For the following steps, it will be referred to as %appDomain%.
 
 ### Delete node modules
 If the deployment failed even after retry, then please follow below steps to clear node modules: 
@@ -71,7 +71,7 @@ We are currently looking into how to make this process more resilient to intermi
 If you forgot the your **botId** and **appDomain** values from the end of the deployment. You can find them in the "Configuration" section of your Web App.
 
 * **botId:** This is the Microsoft Application ID for the Diversity and Inclusion app. It can be found in the "MicrosoftAppId" field of your configuration e.g. 5630f8a2-c2a0-4cda-bdfa-c2fa87654321. For the following steps, it will be referred to as %botId%.
-* **appDomain:** This is the base domain for the Diversity and Inclusion app. It is the value in the "AzureAd:ApplicationIdURI" field of your configuration without the "api://" e.g. appName.azurefd.net. For the following steps, it will be referred to as %appDomain%.
+* **appDomain:** This is the base domain for the Diversity and Inclusion app. It is the value in the "AzureAd:ApplicationIdURI" field of your configuration without the "api://" e.g. appName.azurewebsites.net. For the following steps, it will be referred to as %appDomain%.
 
 
 ## 3. Error when attempting to reuse a Microsoft Azure AD application ID for the bot registration
