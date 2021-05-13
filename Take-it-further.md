@@ -1,4 +1,4 @@
- Here are some ideas in case if you want to extend Diversity and Inclusion app:
+ Here are some ideas in case if you want to extend Group Connect app:
 
  ## Include basic ticketing support
  - The bot response to a question asked by employees can contain a button that will enable employees to connect with D&I champions or owners of an ERG group
@@ -11,5 +11,5 @@
 
 
  ## Include a module for ideation 
- - Extend the app to enable the users to share thier ideas related to diversity and inclusivity
+ - Extend the app to enable the users to share thier ideas related to employee groups
  - Include a voting mechanism to bring out the best ideas driven by demand to the top of the list

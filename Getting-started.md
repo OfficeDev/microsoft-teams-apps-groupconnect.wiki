@@ -15,11 +15,11 @@ The personal app has 1 tab associated with it:
 
  - Discover : Users will be able to "discover" all the ERGs registered within the organization as tiles in the tab
 
- [[/Images/DiscoverGroups_1.png|Discover Groups tab]]
+<!--- [[/Images/DiscoverGroups_1.png|Discover Groups tab]] -->
 
  - You can discover relevant groups on the tab or search for them based on your topic of interest.
 
- [[/Images/DiscoverGroups_2.png|Discover Groups tab with filters]]
+<!--- [[/Images/DiscoverGroups_2.png|Discover Groups tab with filters]] -->
 
  - Click on any tile on the tab to 
     - Navigate to the corresponding team in Microsoft Teams for the ERG if the group type is Teams
@@ -29,7 +29,7 @@ The personal app has 1 tab associated with it:
 
 1. You can register a new ERG by clicking on the 'Register ERG' at the top-left corner of the tab. On click, a task module as shown in the image below will be displayed.
 
- [[/Images/RegisterERG.png|Register ERGs]]
+<!--- [[/Images/RegisterERG.png|Register ERGs]] -->
 
  The properties are described below:
 
@@ -46,24 +46,24 @@ The personal app has 1 tab associated with it:
      - Location: The region to which the group belongs to
      - Search enabled : Enable this setting to allow your group to appear in the personal tab which displays all the groups. If set to false, the group will not be searchable and publicly seen in the tab
      
-2. On click of 'Submit', if Search enabled setting is set to 'True'a notification will be sent in a team of people who are part of the Diversity and inclusion initiative in the organization. This is the same team whose Team ID you had provided during the app deployment. If it is approved, then the group is publicly available for others in the Discover tab. If the request is declined, then the group will not be registered in the app. If the Search enabled setting is set to false, no notification will be sent for approval. The group will be created but it will not be publicly available and will be accessed directly using the Teams or external link.
+2. On click of 'Submit', if Search enabled setting is set to 'True'a notification will be sent in a team of people who are part of the Employee groups connect initiative in the organization. This is the same team whose Team ID you had provided during the app deployment. If it is approved, then the group is publicly available for others in the Discover tab. If the request is declined, then the group will not be registered in the app. If the Search enabled setting is set to false, no notification will be sent for approval. The group will be created but it will not be publicly available and will be accessed directly using the Teams or external link.
 
-[[/Images/ApproveNotification.png|Notification for approval when a search enabled ERG is created]]
+<!-- [[/Images/ApproveNotification.png|Notification for approval when a search enabled ERG is created]] -->
 
 
 ### Ask a question to the bot
 
 1. As a user, you can ask a question to the bot. The bot will refer to the underlying Knowledge base and respond with an answer. Alongwith an answer, the response notification will also contain suggestive keywords auto selected based on the question asked. These keywords are auto suggested by the QnA maker service based on the keywords the user enters.
 
-[[/Images/FAQ.png|Ask a question to the bot]]
+<!--- [[/Images/FAQ.png|Ask a question to the bot]] -->
 
 2. The notification sent by the bot will have a 'Share feedback' action button which on click, will allow you to submit feedback for the QnA pair or the app in general.
 
-[[/Images/ShareFeedback.png|Notification for approval when a search enabled ERG is created]]
+<!--- [[/Images/ShareFeedback.png|Notification for approval when a search enabled ERG is created]] -->
 
 3. The submitted feedback will be posted as an adaptive card in the team whose Team ID you had provided during the app deployment.
 
-[[/Images/ShareFeedback_2.png|Feedback shared notification in the team]]
+<!--- [[/Images/ShareFeedback_2.png|Feedback shared notification in the team]]   -->
 
 4. The Knowledge base can be enriched by the Group owners or the leadership team directly using the QnA maker service portal. Currently there is no provision to update the Knowledge base using the app.
 
@@ -73,20 +73,20 @@ The personal app has 1 tab associated with it:
 
 2. Based on the set frequency, you will get teams noftifications in the personal app which contain the matching details like name of the group member, group name etc.
 
-[[/Images/ProfileMatching.png|Profile matching notifications in the personal app]]
+<!--- [[/Images/ProfileMatching.png|Profile matching notifications in the personal app]]  -->
 
 3. The users will have the option of 
     - Setup a meeting with the person
     - Initiate a 1:1 chat or
     - Pause the matching notifications. You will be able to pause matches for all the groups you are a part of or for specific groups
 
-[[/Images/ProfileMatching.png|Profile matching notifications in the personal app]]
+<!--- [[/Images/ProfileMatching.png|Profile matching notifications in the personal app]]  -->
 
-## D&I Leadership
+## Group Connect Leadership
 
 ### Steps to send a broadcast message
 
-1. Open the Diversity and Inclusion communications tab.
+1. Open the Group Connect communications tab.
 
 2. You will see two sections:
      - Draft messages: All the messages which you have saved as Draft will appear here.
@@ -104,13 +104,13 @@ The personal app has 1 tab associated with it:
 
  The right section of the task module will dynamically change based on the details entered in the input fields
 
- [[/Images/CommsTab_3.png|Form a broadcast message]]
+<!--- [[/Images/CommsTab_3.png|Form a broadcast message]] -->
 
  4. On click of 'Next', you will be able to select te audience of the message. You can either send it to specific people by selecting the names in the text box or you can choose to send the message to everyone. The message will be delivered as a Teams notification to the selected audience only if they have the personal app installed. If they have not installed it , the message will not be delivered to them
 
  5. You will have the option to Save the message as draft or Publish the message.
  
- [[/Images/CommsTab_4.png|Form a broadcast message]]
+<!--- [[/Images/CommsTab_4.png|Form a broadcast message]]  -->
 
  6. If you save the message as a deaft, it will appear under Draft messages section in the channel tab. On click of Publish, the message will be sent to the intended audience.
 
@@ -121,13 +121,13 @@ The personal app has 1 tab associated with it:
 
 ### Manage employee resource groups
 
-1. Open the Diversity and Inclusion Group management tab.
+1. Open the Group Connect Group management tab.
 
 2. Using this tab you will be able to
      - Override the Search enabled setting of each group. The setting selected on this tab will overide the group-level setting.
      - Ability to edit the details of a group or delete the group
 
-[[/Images/GroupMgmt_3.png|Add a group managment tab]]
+<!--- [[/Images/GroupMgmt_3.png|Add a group managment tab]] -->
 
 3. The Knowledge base ID used to specify the QnA Maker service for the app can be configured from this tab.
 
@@ -140,11 +140,11 @@ The personal app has 1 tab associated with it:
 
 2. Click on the ‘+’ icon at the top of the channel. It will show you a list of Apps that are available for you to pin as a tab. 
 
-3. Select 'Diversity and Inclusion' from the list and click on 'Add'.
+3. Select 'Group Connect' from the list and click on 'Add'.
 
 4. Click on 'Save'.
 
-[[/Images/GroupDetails_1.png|Add a group details tab]]
+<!--- [[/Images/GroupDetails_1.png|Add a group details tab]]  -->
 
 5. For every ERG that is of the type Teams, a corresponding team exists in Microsoft Teams.
 
@@ -154,9 +154,6 @@ The personal app has 1 tab associated with it:
 
 8. Only Group owners will be able to configure these settings. The 'Edit' button will fields will not be visible for team members.
 
-[[/Images/GroupDetails_2.png|Add a group details tab]]
+<!--- [[/Images/GroupDetails_2.png|Add a group details tab]] -->
 
 9. The tab can be added only in those teams which have been registered as ERG groups in the app. If you add the tab in a team which is not registered, an error messaged will be displayed in the channel tab.  
-
-
-

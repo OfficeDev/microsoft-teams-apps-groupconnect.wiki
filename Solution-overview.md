@@ -3,7 +3,7 @@ Here is the high level architecture.
 
 [[/Images/diversity_and_inclusion_architecture_overview.png|Architecture Overview]]
 
-The **Diversity and Inclusion** app has the following main components:
+The **Group Connect** app has the following main components:
 * **App Service**: The app service implements the message compose experience in the team tab, and the messaging endpoint for the bot.
 * **Service Bus**: The individual messages sent by the bot to the recipients are enqueued on a service bus queue, to be processed by an Azure Function. This queue decouples the message composition experience from the process that delivers the message to recipients.
 * **Azure Function**: The Azure Functions picks up the messages from the queues, prepares the recipients and delivers them.
@@ -41,7 +41,7 @@ The app service exposes a bot messaging endpoint, which receives activities from
 
 ## Azure Functions
 
-Diversity and Inclusion app uses six Azure Functions:
+Group Connect app uses six Azure Functions:
 
 ### Prepare To Send function
 

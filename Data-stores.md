@@ -8,7 +8,7 @@ All these resources are created in your Azure subscription. None are hosted dire
 
 ### Teams Data
 
-This table stores the corresponding team information for a Diversity and Inclusion group which is registered in the app.
+This table stores the corresponding team information for a employee group which is registered in the app.
 
 | Value         | Description
 | ---           | ---

@@ -22,7 +22,7 @@ To begin, you will need:
     * QnA Maker cognitive service
     * Application Insights
 * A team of Administrators which will be used to send ERG group registration and End-user feedback notifications. (You can add or remove team members later!)
-* A copy of the Diversity and Inclusion app GitHub [repo](https://github.com/OfficeDev/microsoft-teams-apps-diversityandinclusion)
+* A copy of the Group Connect app GitHub [repo](https://github.com/OfficeDev/microsoft-teams-apps-diversityandinclusion)
 * A reasonable set of Question and Answer pairs to set up the knowledge base for the bot.
 
 - - -
@@ -36,7 +36,7 @@ Register an Azure AD application in your tenant's directory.
 1. Log in to the Azure Portal for your subscription, and go to the [App registrations](https://portal.azure.com/#blade/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade/RegisteredApps) blade.
 
 1. Click **New registration** to create an Azure AD application.
-    - **Name**: Name of your Teams App - if you are following the template for a default deployment, we recommend "Diversity and Inclusion".
+    - **Name**: Name of your Teams App - if you are following the template for a default deployment, we recommend "Group Connect".
     - **Supported account types**: Select "Accounts in any organizational directory" (*refer image below*).
     - Leave the "Redirect URI" field blank for now.
 
@@ -116,8 +116,8 @@ Register an Azure AD application in your tenant's directory.
     > If the deployment fails, see [this section](https://github.com/OfficeDev/microsoft-teams-apps-diversityandinclusion-preview-/wiki/Troubleshooting#1-code-deployment-failure) of the Troubleshooting guide.
 
 1. Once the deployment is successfully completed, go to the deployment's "Outputs" tab, and note down the follwing values. We will need them later.
-    * **botId:** This is the Microsoft Application ID for the Diversity and Inclusion app. For the following steps, it will be referred to as `%botId%`.
-    * **appDomain:** This is the base domain for the Diversity and Inclusion app. For the following steps, it will be referred to as `%appDomain%`.
+    * **botId:** This is the Microsoft Application ID for the Group Connect app. For the following steps, it will be referred to as `%botId%`.
+    * **appDomain:** This is the base domain for the Group Connect app. For the following steps, it will be referred to as `%appDomain%`.
 
 ## 3. Set-up Authentication
 
@@ -257,7 +257,7 @@ Save the knowledge base ID. We will need it in the next step.
 
 ## 6. Create the Teams app packages
 
-Diversity and Inclusion app comes with 2 applications – Author, User. The Author application is intended for employees who create and send messages in the organization, and the User application is intended for employees who receive the messages.
+Group Connect app comes with 2 applications – Author, User. The Author application is intended for employees who create and send messages in the organization, and the User application is intended for employees who receive the messages.
 
 Create two Teams app packages: one to be installed to an Authors team and other for recipients to install personally and/or to teams.
 
@@ -284,24 +284,24 @@ Create two Teams app packages: one to be installed to an Authors team and other 
 1. Copy the `manifest_authors.json` file to a file named `manifest.json`.
 
 1. Create a ZIP package with the `manifest.json`,`color.png`, and `outline.png`. The two image files are the icons for your app in Teams.
-    * Name this package `diversity-and-inclusion-authors.zip`, so you know that this is the app for the author teams.
+    * Name this package `group-connect-authors.zip`, so you know that this is the app for the author teams.
     * Make sure that the 3 files are the _top level_ of the ZIP package, with no nested folders.  
   
     [[/Images/file-explorer.png|File explorer]]
 
 1. Delete the `manifest.json` file.
 
-Repeat the steps above but with the file `Manifest\manifest_users.json`. Note: you will not need to change anything for the configurationUrl or webApplicationInfo section because the recipients app does not have the configurable tab. Name the resulting package `diversity-and-inclusion-users.zip`, so you know that this is the app for the recipients.
+Repeat the steps above but with the file `Manifest\manifest_users.json`. Note: you will not need to change anything for the configurationUrl or webApplicationInfo section because the recipients app does not have the configurable tab. Name the resulting package `group-connect-users.zip`, so you know that this is the app for the recipients.
 
 ## 6. Install the apps in Microsoft Teams
 
-1. Install the authors app (the `diversity-&-inclusion-connect-authors.zip` package) to your team of Administrators.
+1. Install the authors app (the `group-connect-authors.zip` package) to your team of Administrators.
     * If your tenant has sideloading apps enabled, you can install your app by following the instructions [here](https://docs.microsoft.com/en-us/microsoftteams/platform/concepts/apps/apps-upload#load-your-package-into-teams).
 
-> **IMPORTANT:** We recommend installing the 'Diversity and Inclusion (Comms)' app in the team whose ID was provided during the app installation as a custom (sideloaded) app. Do NOT use [app permission policies](https://docs.microsoft.com/en-us/microsoftteams/teams-app-permission-policies) to restrict access to this app to the members of the authors team. Otherwise, members of the authoring team may not receive messages sent from Diversity and Inclusion app.
+> **IMPORTANT:** We recommend installing the 'Group Connect (Comms)' app in the team whose ID was provided during the app installation as a custom (sideloaded) app. Do NOT use [app permission policies](https://docs.microsoft.com/en-us/microsoftteams/teams-app-permission-policies) to restrict access to this app to the members of the authors team. Otherwise, members of the authoring team may not receive messages sent from Group Connect app.
 
 
-1. [Upload](https://docs.microsoft.com/en-us/microsoftteams/tenant-apps-catalog-teams) the 'Diversity and Inclusion' app to your tenant's app catalog so that it is available for everyone in your tenant to install.
+1. [Upload](https://docs.microsoft.com/en-us/microsoftteams/tenant-apps-catalog-teams) the 'Group Connect' app to your tenant's app catalog so that it is available for everyone in your tenant to install.
 > **IMPORTANT:** Proactive app installation will work only if you upload the User app to your tenant's app catalog.
 
 <!---
@@ -319,11 +319,11 @@ Repeat the steps above but with the file `Manifest\manifest_users.json`. Note: y
 
 2. Click on the ‘+’ icon at the top of the channel. It will show you a list of Apps that are available for you to pin as a tab. 
 
-3. Select 'Diversity and Inclusion (Comms)' from the list and click on 'Add'.
+3. Select 'Group Connect (Comms)' from the list and click on 'Add'.
 
 [[/Images/CommsTab_1.png|Add the communications tab to the team]]
 
-4. In the resulting step you will the see the option to select the type of the configurable tab. Select 'Add a Diversity comms tab'.
+4. In the resulting step you will the see the option to select the type of the configurable tab. Select the option for Comms tab.
 
 [[/Images/CommsTab_2.png|Select communications tab]]
 
@@ -336,7 +336,7 @@ Repeat the steps above but with the file `Manifest\manifest_users.json`. Note: y
 
 2. Click on the ‘+’ icon at the top of the channel. It will show you a list of Apps that are available for you to pin as a tab. 
 
-3. Select 'Diversity and Inclusion (Comms)' from the list and click on 'Add'.
+3. Select 'Gro (Comms)' from the list and click on 'Add'.
 
 [[/Images/GroupMgmt_1.png|Add a group managment tab]]
 
