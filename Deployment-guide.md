@@ -89,7 +89,7 @@ Register an Azure AD application in your tenant's directory.
     For an up-to-date list of datacenters that support the above, click [here](https://azure.microsoft.com/en-us/global-infrastructure/services/?products=storage,app-service,monitor,service-bus,functions)
 
 1. Enter a **Base Resource Name**, which the template uses to generate names for the other resources.
-   * The `[Base Resource Name]` must be available. For example, if you select `contosod&iconnect` as the base name, the name `contosod&iconnect` must be available (not taken); otherwise, the deployment will fail with a Conflict error.
+   * The `[Base Resource Name]` must be available. For example, if you select `groupconnect` as the base name, the name `groupconnect` must be available (not taken); otherwise, the deployment will fail with a conflict error. Also, please ensure the name you select is not more than 19 characters.
    * Remember the base resource name that you selected. We will need it later.
 
 1. Update the following fields in the template:
@@ -265,19 +265,22 @@ Create two Teams app packages: one to be installed to an Authors team and other 
 
 1. Open the `Manifest\manifest_authors.json` file in a text editor.
 
-1. Change the placeholder fields in the manifest to values appropriate for your organization.
-    * `developer.name` ([What's this?](https://docs.microsoft.com/en-us/microsoftteams/platform/resources/schema/manifest-schema#developer))
-    * `developer.websiteUrl`
-    * `developer.privacyUrl`
-    * `developer.termsOfUseUrl`
+1. Change the placeholder fields in the manifest to values appropriate for your organization. For more information on this fields you can refer this [link](https://docs.microsoft.com/en-us/microsoftteams/platform/resources/schema/manifest-schema#developer)
 
-1. Change the `<<appDomain>>` placeholder in the configurationUrl setting to be the %appDomain% value e.g. "https://[BaseResourceName].azurewebsites.net/configtab".
+    | Name          | Maximum size (in characters)
+    | ---           | ---
+    | name          | 32                            
+    | websiteUrl    | 2048
+    | privacyUrl    | 2048
+    | termsOfUseUrl | 2048
+
+1. Change the `<<appDomain>>` placeholder in the configurationUrl setting to be the %appDomain% value e.g. "https://[BaseResourceName].azurewebsites.net/configtab". The maximum length of the URL should not exceed more than 2048 characters in length.
 
 1. Change the `<<appDomain>>` placeholder in the validDomains setting to be the %appDomain% value e.g. "[BaseResourceName].azurewebsites.net".
 
 1. Change the `<<appDomain>>` placeholder in the resource setting of the webApplicationInfo section to be the %appDomain% value e.g. "api://[BaseResourceName].azurewebsites.net"
 
-1. Change the `<<botId>>` placeholder in the botId setting to be the `%botId%` value - this is your Azure AD application's ID from above. This is the same GUID that you entered in the template under "Bot Client ID". Please note that there are two places in the manifest (for authors) where you will need to update Bot ID.
+1. Change the `<<botId>>` placeholder in the botId setting to be the `%botId%` value - this is your Azure AD application's ID from above. This is the same GUID that you entered in the template under "Bot Client ID" and it should not exceed more than 64 characters in length. Please note that there are two places in the manifest (for authors) where you will need to update Bot ID.
 
 1. Change the `<<botId>>` placeholder in the id setting of the webApplicationInfo section to be the %botId% value. 
 
@@ -291,7 +294,7 @@ Create two Teams app packages: one to be installed to an Authors team and other 
 
 1. Delete the `manifest.json` file.
 
-Repeat the steps above but with the file `Manifest\manifest_users.json`. Note: you will not need to change anything for the configurationUrl or webApplicationInfo section because the recipients app does not have the configurable tab. Name the resulting package `group-connect-users.zip`, so you know that this is the app for the recipients.
+Repeat the steps above but with the file `Manifest\manifest_users.json`. Note: you will not need to change anything for the configurationUrl or webApplicationInfo section because the end-user app does not have any configurable tab associated with it. Name the resulting package `group-connect-users.zip`, so you know that this is the app for the recipients.
 
 ## 6. Install the apps in Microsoft Teams
 
@@ -338,7 +341,7 @@ Repeat the steps above but with the file `Manifest\manifest_users.json`. Note: y
 
 3. Select 'Gro (Comms)' from the list and click on 'Add'.
 
-[[/Images/GroupMgmt_1.png|Add a group managment tab]]
+[[/Images/CommsTab_1.png|Add a group managment tab]]
 
 4. In the resulting step, you will the see the option to select the type of the configurable tab. Select 'Add a Manage groups tab'.
 
@@ -347,13 +350,19 @@ Repeat the steps above but with the file `Manifest\manifest_users.json`. Note: y
 5. You will be able to see and manage all the groups registered in the app.
 
 
-### Configure the Knowledge base ID
+### Configurable properties
 
 1. Navigate to the Group management tab
 
-2. Click on 'Configure knowledge base' button at the top of the tap and specify the ID of the knowledge base which you configured during app installation. BY default, it will be blank.
+2. Click on 'Configure' button at the top of the tab which will open a task module that will display all the configurable properties of the app as given below
 
-3. Enter the Knowledge base Id (GUID) and click on 'Save. 'This will make the personal app to point to the correct QnA service.
+  | Name                                                                | Usage
+  | ---                                                                 | ---
+  | Enable/Disable responses from the chat bot                          | If set to False, the chat bot does not respond to user questions                           
+  | QnA Maker knowledge base ID                                         | This is the ID of the QnA Maker service set up during app installation 
+  | Enable/Disable the button for app users to register new groups      | If enabled, end-users will be ale to register new groups.
+  | Configure text of the button to register new groups                 | The configurable display text of the register group button
+
 
 Once you have completed these steps, please refer to [Getting started](https://github.com/OfficeDev/microsoft-teams-apps-diversityandinclusion-preview-/wiki/Getting-started) page for guidance on how to use the app.
 

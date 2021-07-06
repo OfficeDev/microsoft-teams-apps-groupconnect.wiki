@@ -11,9 +11,10 @@ We recommend you to read the steps outlined below to ensure proper functioning o
 
 ### Discover new ERGs in the personal app
 
-The personal app has 1 tab associated with it:
+The personal app has 2 tabs associated with it:
 
- - Discover : Users will be able to "discover" all the ERGs registered within the organization as tiles in the tab
+ - Discover groups : Users will be able to "discover" all the ERGs registered within the organization as tiles in the tab
+ - All resources : Users will be able to view and search all the external websites/resources registered in the app as tiles
 
 <!--- [[/Images/DiscoverGroups_1.png|Discover Groups tab]] -->
 
@@ -27,7 +28,7 @@ The personal app has 1 tab associated with it:
 
 ### Steps to register an ERG
 
-1. You can register a new ERG by clicking on the 'Register ERG' at the top-left corner of the tab. On click, a task module as shown in the image below will be displayed.
+1. You can register a new ERG by clicking on the button at the top-left corner of the tab. On click, a task module as shown in the image below will be displayed. You will be able to see the button to register new groups only if configured by App admin.
 
 <!--- [[/Images/RegisterERG.png|Register ERGs]] -->
 
@@ -73,7 +74,6 @@ The personal app has 1 tab associated with it:
 
 2. Based on the set frequency, you will get teams noftifications in the personal app which contain the matching details like name of the group member, group name etc.
 
-<!--- [[/Images/ProfileMatching.png|Profile matching notifications in the personal app]]  -->
 
 3. The users will have the option of 
     - Setup a meeting with the person
