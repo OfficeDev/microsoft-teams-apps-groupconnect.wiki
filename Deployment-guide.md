@@ -31,7 +31,7 @@ To begin, you will need:
 
 ## Step 1. Register Azure AD application
 
-Register two Azure AD applications in your tenant's directory: one for end user, and another for the author.
+Register two Azure AD applications in your tenant's directory: one for End-user app, and another for the Admin app.
 
 1. Log in to the Azure Portal for your subscription, and go to the [App registrations](https://portal.azure.com/#blade/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade/RegisteredApps) blade.
 
@@ -54,18 +54,18 @@ Register two Azure AD applications in your tenant's directory: one for end user,
 
 6. Once the client secret is created, copy its **Value**; we will need it later.
 
-7. Go back to “App registrations”, then repeat steps 2-6 to create another Azure AD application for author app.
+7. Go back to “App registrations”, then repeat steps 2-6 to create another Azure AD application for the Admin app.
 
- - Name: The name of your author app. We advise appending “Author” to the name of this app; for example, “Group Connect Author”.
+ - Name: The name of your Admin app. We advise appending “Admin” to the name of this app; for example, “Group Connect Admin”.
  - Supported account types: Select "Accounts in any organizational directory".
  - Leave the "Redirect URL" field blank for now.
 
     At this point you should have the following 5 values:
-    1. Application (client) ID for the user bot.
-    2. Client secret for the user bot.
+    1. Application (client) ID for the End-user bot.
+    2. Client secret for the End-user bot.
     3. Directory (tenant) ID.
-    4. Application (client) ID for the author bot.
-    5. Client secret for the author bot.
+    4. Application (client) ID for the Admin bot.
+    5. Client secret for the Admin bot.
 
     We recommend that you copy the values, we will need them later.
 
@@ -101,8 +101,8 @@ Register two Azure AD applications in your tenant's directory: one for end user,
 6. Update the following fields in the template:
     1. **User Client ID**: The application (client) ID of user bot. (from Step 1)
     2. **User Client Secret**: The client secret of user bot. (from Step 1)
-    3. **Author Client ID**: The application (client) ID of author bot. (from Step 1)
-    4. **Author Client Secret**: The client secret of author bot. (from Step 1)
+    3. **Author Client ID**: The application (client) ID of admin bot. (from Step 1)
+    4. **Author Client Secret**: The client secret of admin bot. (from Step 1)
     5. **Team Link**: This is a link to the team of Administrators/D&I Leadership to which the app will send ERG approval and End-user feedback notifications. Please ensure this is a Teams link which starts with "https://teams.microsoft.com/l/team". Navigate to a team of your choice on Teams and click on ellipsis (...), and in the resulting menu click on 'Get link to team' to copy the team link.
     6. **Tenant Id**: The tenant ID. (from Step 1)
     7. **Proactively Install User App [Optional]**: Default value is `true`. You may set it to `false` if you want to disable the feature.
@@ -125,13 +125,13 @@ Register two Azure AD applications in your tenant's directory: one for end user,
     * **botId:** This is the Microsoft Application ID for the Group Connect app. For the following steps, it will be referred to as `%botId%`.
     * **appDomain:** This is the base domain for the Group Connect app. For the following steps, it will be referred to as `%appDomain%`.
 
-## Step 3. Set-up Authentication for author app
+## Step 3. Set-up Authentication for Admin app
 
 1. Note that you have the `%appDomain%` values from the previous step (Step 2).
 
     > If do not have these values, refer [this section](https://github.com/OfficeDev/microsoft-teams-apps-diversityandinclusion-preview-/wiki/Troubleshooting#2-forgetting-the-botId-or-appDomain) of the Troubleshooting guide for steps to get these values.
 
-2. Go to **App Registrations** page [here](https://portal.azure.com/#blade/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade/RegisteredApps) and open the author app you created (in Step 1) from the application list.
+2. Go to **App Registrations** page [here](https://portal.azure.com/#blade/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade/RegisteredApps) and open the Admin app you created (in Step 1) from the application list.
 
 3. Under **Manage**, click on **Authentication** to bring up authentication settings.
 
@@ -188,7 +188,7 @@ Register two Azure AD applications in your tenant's directory: one for end user,
 
 6. Click **Save** to commit your changes.
 
-## Step 4. Add permissions to your author app
+## Step 4. Add permissions to your Admin app
 
 Continuing from the Azure AD app registration page where we ended Step 3.
 
@@ -262,13 +262,13 @@ Save the knowledge base ID. We will need it in the next step.
 
 ## Step 6. Create the Teams app packages
 
-Group Connect app comes with 2 applications – Author, User. The Author application is intended for employees who create and send messages in the organization, and the User application is intended for employees who receive the messages.
+Group Connect app comes with 2 applications – Admin, End-user. The Admin application is intended for employees who create and send messages in the organization and manage the list of Groups and Resources. The End-user application is intended for employees who discover the Groups and Resources and receive the messages sent by Admins.
 
-Create two Teams app packages: one to be installed to an Authors team and other for end users to install personally and/or to teams.
+Create two Teams app packages: one to be installed to an Admin team and other for End-users to install in their personal scope.
 
 1. Make sure you have cloned the app repository locally.
 
-2. Open the `Manifest\manifest_authors.json` file in a text editor.
+2. Open the `Manifest\manifest_admin.json` file in a text editor.
 
 3. Change the placeholder fields in the manifest to values appropriate for your organization. For more information on this fields you can refer this [link](https://docs.microsoft.com/en-us/microsoftteams/platform/resources/schema/manifest-schema#developer)
 
@@ -285,14 +285,14 @@ Create two Teams app packages: one to be installed to an Authors team and other 
 
 6. Change the `<<appDomain>>` placeholder in the resource setting of the webApplicationInfo section to be the %appDomain% value e.g. "api://[BaseResourceName].azurewebsites.net"
 
-7. Change the `<<botId>>` placeholder in the botId setting to be the `%botId%` value - this is your Azure AD application's ID from above. This is the same GUID that you entered in the template under "Author Client ID" and it should not exceed more than 64 characters in length. Please note that there are two places in the manifest (for authors) where you will need to update Bot ID.
+7. Change the `<<botId>>` placeholder in the botId setting to be the `%botId%` value - this is your Azure AD application's ID from above. This is the same GUID that you entered in the template under "Author Client ID" and it should not exceed more than 64 characters in length. Please note that there are two places in the manifest (for admins) where you will need to update Bot ID.
 
 8. Change the `<<botId>>` placeholder in the id setting of the webApplicationInfo section to be the %botId% value. 
 
-9. Copy the `manifest_authors.json` file to a file named `manifest.json`.
+9. Copy the `manifest_admin.json` file to a file named `manifest.json`.
 
 10. Create a ZIP package with the `manifest.json`,`color.png`, and `outline.png`. The two image files are the icons for your app in Teams.
-    * Name this package `group-connect-authors.zip`, so you know that this is the app for the author teams.
+    * Name this package `group-connect-admin.zip`, so you know that this is the app for the admin team.
     * Make sure that the 3 files are the _top level_ of the ZIP package, with no nested folders.  
   
     [[/Images/file-explorer.png|File explorer]]
@@ -303,18 +303,18 @@ Repeat the steps above but with the file `Manifest\manifest_users.json`. Note: y
 
 ## Step 7. Install the apps in Microsoft Teams
 
-1. Install the authors app (the `group-connect-authors.zip` package) to your team of Administrators.
+1. Install the admin app (the `group-connect-admin.zip` package) to your team of Administrators.
     * If your tenant has sideloading apps enabled, you can install your app by following the instructions [here](https://docs.microsoft.com/en-us/microsoftteams/platform/concepts/apps/apps-upload#load-your-package-into-teams).
 
-> **IMPORTANT:** We recommend installing the 'Group Connect (Comms)' app in the team whose ID was provided during the app installation as a custom (sideloaded) app. Do NOT use [app permission policies](https://docs.microsoft.com/en-us/microsoftteams/teams-app-permission-policies) to restrict access to this app to the members of the authors team. Otherwise, members of the authoring team may not receive messages sent from Group Connect app.
+> **IMPORTANT:** We recommend installing the 'Group Connect (Comms)' app in the team whose ID was provided during the app installation as a custom (sideloaded) app. Do NOT use [app permission policies](https://docs.microsoft.com/en-us/microsoftteams/teams-app-permission-policies) to restrict access to this app to the members of the admin team. Otherwise, members of the admin team may not receive messages sent from Group Connect app.
 
 
 1. [Upload](https://docs.microsoft.com/en-us/microsoftteams/tenant-apps-catalog-teams) the 'Group Connect' app to your tenant's app catalog so that it is available for everyone in your tenant to install.
 > **IMPORTANT:** Proactive app installation will work only if you upload the User app to your tenant's app catalog.
 
 <!---
-1. Install the User app (the `diversity-&-inclusion-connect-users.zip` package) to the users and teams that will be the target of messages. 
-> If `proactiveAppInstallation` is enabled, you may skip this step. The service will install the app for all the recipients when authors send a message.
+1. Install the User app (the `group-connect-users.zip` package) to the users and teams that will be the target of messages sent from the Admin app. 
+> If `proactiveAppInstallation` is enabled, you may skip this step. The service will install the app for all the recipients when admins send a message.
 
 -->
 
@@ -342,13 +342,13 @@ Repeat the steps above but with the file `Manifest\manifest_users.json`. Note: y
 
 2. Click on the ‘+’ icon at the top of the channel. It will show you a list of Apps that are available for you to pin as a tab. 
 
-3. Select 'Gro (Comms)' from the list and click on 'Add'.
+3. Select 'Group Connect (Comms)' from the list and click on 'Add'.
 
-[[/Images/CommsTab_1.png|Add a group managment tab]]
+[[/Images/CommsTab_1.png|Add a group management tab]]
 
 4. In the resulting step, you will the see the option to select the type of the configurable tab. Select 'Add a Manage groups tab'.
 
-[[/Images/GroupMgmt_2.png|Add a group managment tab]]
+[[/Images/GroupMgmt_2.png|Add a group management tab]]
 
 5. You will be able to see and manage all the groups registered in the app.
 
