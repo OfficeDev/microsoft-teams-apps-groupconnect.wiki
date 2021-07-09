@@ -285,9 +285,9 @@ Create two Teams app packages: one to be installed to an Admin team and other fo
 
 6. Change the `<<appDomain>>` placeholder in the resource setting of the webApplicationInfo section to be the %appDomain% value e.g. "api://[BaseResourceName].azurewebsites.net"
 
-7. Change the `<<botId>>` placeholder in the botId setting to be the `%botId%` value - this is your Azure AD application's ID from above. This is the same GUID that you entered in the template under "Author Client ID" and it should not exceed more than 64 characters in length. Please note that there are two places in the manifest (for admins) where you will need to update Bot ID.
+7. Change the `<<botId>>` placeholder in the botId setting to be the `%botId%` value - this is your Azure AD application's ID from above. This is the Client Id of the app and it should not exceed more than 64 characters in length. Please note that there are two places in the manifest (for admins) where you will need to update Bot ID.
 
-8. Change the `<<botId>>` placeholder in the id setting of the webApplicationInfo section to be the %botId% value. 
+8. Change the `<<botId>>` placeholder in the id setting of the webApplicationInfo section to be the %botId% value of the Admin app. 
 
 9. Copy the `manifest_admin.json` file to a file named `manifest.json`.
 
@@ -299,7 +299,13 @@ Create two Teams app packages: one to be installed to an Admin team and other fo
 
 11. Delete the `manifest.json` file.
 
-Repeat the steps above but with the file `Manifest\manifest_users.json`. Note: you will not need to change anything for the configurationUrl or webApplicationInfo section because the end-user app does not have any configurable tab associated with it. Name the resulting package `group-connect-users.zip`, so you know that this is the app for the recipients.
+Repeat the steps above for the End-user app with the file `Manifest\manifest_users.json`. 
+
+> **Note:**
+ - Please be careful while repeating the Step 8 from above for the End-user app. In the webApplicationInfo section you need to update the Client Id of the Admin app n place of the `<<botId>>` placeholder. 
+ - You will not need to change anything for the configurationUrl section because the end-user app does not have any configurable tab associated with it. 
+
+Name the resulting package `group-connect-users.zip`, so you know that this is the app for the End-users.
 
 ## Step 7. Install the apps in Microsoft Teams
 
