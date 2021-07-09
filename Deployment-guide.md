@@ -302,7 +302,7 @@ Create two Teams app packages: one to be installed to an Admin team and other fo
 Repeat the steps above for the End-user app with the file `Manifest\manifest_users.json`. 
 
 > **Note:**
- - Please be careful while repeating the Step 8 from above for the End-user app. In the webApplicationInfo section you need to update the Client Id of the Admin app n place of the `<<botId>>` placeholder. 
+ - Please be careful while repeating the Step 8 from above for the End-user app. In the webApplicationInfo section, you need to update the Client Id of the Admin app in place of the `<<botId>>` placeholder. 
  - You will not need to change anything for the configurationUrl section because the end-user app does not have any configurable tab associated with it. 
 
 Name the resulting package `group-connect-users.zip`, so you know that this is the app for the End-users.
