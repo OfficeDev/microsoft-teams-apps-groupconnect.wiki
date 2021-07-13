@@ -16,6 +16,8 @@ Teams provides amazing collaboration and communication platform, which is extens
 
 Group Connect App is an open-source Teams app to help employees easily connect to community groups inside their company via Microsoft Teams. Group Connect App helps employees easily discover existing groups, create new ones which will help them to connect and collaborate with like-minded peers in the organization. The app can help an organization build a robust culture in their organization. Users can search for and discover related groups, learn about your organization's resources with a Q&A bot, build stronger bonds with other group members through weekly networking matching, and receive announcements from their leadership. 
 
+[Guided Simulation](https://octe.azurewebsites.net/Microsoft/viewer/501/index.html#/)
+
 ## User personas
 
 ### Employees or members
