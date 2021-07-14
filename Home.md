@@ -18,6 +18,9 @@ Group Connect App is an open-source Teams app to help employees easily connect t
 
 [Guided Simulation](https://octe.azurewebsites.net/Microsoft/viewer/501/index.html#/)
 
+[![Discover groups tab](https://github.com/OfficeDev/microsoft-teams-apps-diversityandinclusion/wiki/Images/temp_group_connect_landing.png)](https://github.com/OfficeDev/microsoft-teams-apps-diversityandinclusion/wiki/Images/Teams_GroupConnectApp_v5.mp4)
+
+
 ## User personas
 
 ### Employees or members
