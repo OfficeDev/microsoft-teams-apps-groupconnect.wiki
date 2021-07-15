@@ -369,17 +369,15 @@ Name the resulting package `group-connect-users.zip`, so you know that this is t
 
 The configuration screen is divided into two categories
 
-    - Chat bot (QnA Maker) configuration
-      This section contains all the properties related to setting up the chat bot in the app
-       
-        - Enable/Disable responses from the chat bot : Enable this feature setting if you want the chat bot to respond to user questions. If the setting is disabled, the app will not answer user questions or inputs and respond with a generic message. 
-        - QnA Maker Knowledge base Id : This is the Id (GUID) of the Knowledge Base that the app refers to answer user questions. Please ensure you specify the Azure QnA Maker service you set up during installation if you have enabled the above setting and want the app to respond to user questions.
+- Chat bot (QnA Maker) configuration
+  This section contains all the properties related to setting up the chat bot in the app
+    - Enable/Disable responses from the chat bot : Enable this feature setting if you want the chat bot to respond to user questions. If the setting is disabled, the app will not answer user questions or inputs and respond with a generic message. 
+    - QnA Maker Knowledge base Id : This is the Id (GUID) of the Knowledge Base that the app refers to answer user questions. Please ensure you specify the Azure QnA Maker service you set up during installation if you have enabled the above setting and want the app to respond to user questions.
         
-    - Group registration configuration
-      This section contains all the properties related to setting up of the Group registration feature
-
-        - Enable/Disable the button for app users to register new groups : Enable this feature setting if you want to enable End-users/Employees to register a new group. When this feature is enabled, End-users will see a button to add a new group in the Discover Groups tab in the personal scope. The usual approval workflow will be initiated and the new group will be visible in the Discover Groups tab only if approved by the Admins.
-        - Configure text of the button to register new groups: Admins will be able to configure the button text to register new groups through this field
+- Group registration configuration
+  This section contains all the properties related to setting up of the Group registration feature
+    - Enable/Disable the button for app users to register new groups : Enable this feature setting if you want to enable End-users/Employees to register a new group. When this feature is enabled, End-users will see a button to add a new group in the Discover Groups tab in the personal scope. The usual approval workflow will be initiated and the new group will be visible in the Discover Groups tab only if approved by the Admins.
+    - Configure text of the button to register new groups: Admins will be able to configure the button text to register new groups through this field
 
 <!---
 
@@ -396,3 +394,4 @@ Once you have completed these steps, please refer to [Getting started](https://g
 
 # Troubleshooting
 Please see our [Troubleshooting](Troubleshooting) page.
+***
