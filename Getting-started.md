@@ -132,7 +132,7 @@ The personal app has 2 tabs associated with it:
 3. The Knowledge base ID used to specify the QnA Maker service for the app can be configured from this tab.
 
 
-## D&I group owners
+## Group owners
 
 ### Manage group details
 

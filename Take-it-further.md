@@ -1,7 +1,7 @@
  Here are some ideas in case if you want to extend Group Connect app:
 
  ## Include basic ticketing support
- - The bot response to a question asked by employees can contain a button that will enable employees to connect with D&I champions or owners of an ERG group
+ - The bot response to a question asked by employees can contain a button that will enable employees to connect with champions or owners of a resource group
  - The question is posted in the appropriate team in Teams corresponding to the ERG group
  - The owners or champions can then triage the questions and answer them accordingly
  - The response will be sent back to the employee in thier personal scope

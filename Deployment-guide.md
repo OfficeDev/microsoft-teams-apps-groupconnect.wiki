@@ -103,7 +103,7 @@ Register two Azure AD applications in your tenant's directory: one for End-user 
     2. **User Client Secret**: The client secret of user bot. (from Step 1)
     3. **Author Client ID**: The application (client) ID of admin bot. (from Step 1)
     4. **Author Client Secret**: The client secret of admin bot. (from Step 1)
-    5. **Team Link**: This is a link to the team of Administrators/D&I Leadership to which the app will send ERG approval and End-user feedback notifications. Please ensure this is a Teams link which starts with "https://teams.microsoft.com/l/team". Navigate to a team of your choice on Teams and click on ellipsis (...), and in the resulting menu click on 'Get link to team' to copy the team link.
+    5. **Team Link**: This is a link to the team of Administrators/Group Leadership to which the app will send ERG approval and End-user feedback notifications. Please ensure this is a Teams link which starts with "https://teams.microsoft.com/l/team". Navigate to a team of your choice on Teams and click on ellipsis (...), and in the resulting menu click on 'Get link to team' to copy the team link.
     6. **Tenant Id**: The tenant ID. (from Step 1)
     7. **Proactively Install User App [Optional]**: Default value is `true`. You may set it to `false` if you want to disable the feature.
     8. **User App ExternalId [Optional]**: Default value is `148a66bb-e83d-425a-927d-09f4299a9274`. This **MUST** be the same `id` that is in the Teams app manifest for the user app.
