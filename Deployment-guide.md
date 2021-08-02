@@ -92,6 +92,8 @@ Register two Azure AD applications in your tenant's directory: one for End-user 
      * App Service
      * QnA Maker
 
+     > **Note:** For QnA Maker please do not change the default region of West US. The management service of QnA Maker is available only in the West US region at the moment. No customer data is stored in this service. Please refer to the official Microsoft docs [here](https://docs.microsoft.com/en-us/azure/cognitive-services/qnamaker/concepts/azure-resources?tabs=v1#management-service-region) for more details.
+
     For an up-to-date list of datacenters that support the above, click [here](https://azure.microsoft.com/en-us/global-infrastructure/services/?products=storage,app-service,monitor,service-bus,functions)
 
 5. Enter a **Base Resource Name**, which the template uses to generate names for the other resources.
@@ -122,8 +124,12 @@ Register two Azure AD applications in your tenant's directory: one for End-user 
     > If the deployment fails, see [this section](https://github.com/OfficeDev/microsoft-teams-apps-diversityandinclusion-preview-/wiki/Troubleshooting#1-code-deployment-failure) of the Troubleshooting guide.
 
 13. Once the deployment is successfully completed, go to the deployment's "Outputs" tab, and note down the following values. We will need them later.
-    * **botId:** This is the Microsoft Application ID for the Group Connect app. For the following steps, it will be referred to as `%botId%`.
-    * **appDomain:** This is the base domain for the Group Connect app. For the following steps, it will be referred to as `%appDomain%`.
+    
+    *  **authorBotId:** This is the Microsoft Application ID for the Author's app. It can be found in the "AzureAd:ClientId" field of your configuration e.g. 5630f8a2-c2a0-4cda-bdfa-c2fa87654321. For the following steps, it will be referred to as %authorBotId%.
+    
+    *  **userBotId:** This is the Microsoft Application ID for end user app. It can be found in the "UserAppId" field of your configuration e.g. 1240f8a2-c2a0-4cda-bdfa-c2fa87659876. For the following steps, it will be referred to as %userBotId%.
+    
+    *  **appDomain:** This is the base domain for the Group Connect app. It is the value in the "AzureAd:ApplicationIdURI" field of your configuration without the "api://" e.g. appName.azurewebsites.net. For the following steps, it will be referred to as %appDomain%.
 
 ## Step 3. Set-up Authentication for Admin app
 
